@@ -63,7 +63,7 @@ extension W3C.SOAP.Fault where Detail: XML.Coded & Sendable {
         return envelope
     }
 
-    private static func code(_ codes: [String], as name: String) throws(XML.Error) -> XML {
+    private static func code(_ codes: [String], as name: StaticString) throws(XML.Error) -> XML {
         var element = XML(W3C.SOAP.Edition.tag(name))
         element.append(try codes[0].xml(as: W3C.SOAP.Edition.tag("Value")))
         if codes.count > 1 { element.append(try code(Array(codes.dropFirst()), as: "Subcode")) }

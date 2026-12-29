@@ -30,5 +30,5 @@ extension W3C.SOAP.Edition {
 
     public var body: XML.Tag { Self.tag("Body") }
 
-    static func tag(_ name: String) -> XML.Tag { XML.Tag(name, prefix: "soap") }
+    static func tag(_ name: StaticString) -> XML.Tag { XML.Tag(name, prefix: "soap") }
 }

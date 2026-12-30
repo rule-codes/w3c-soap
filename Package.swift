@@ -17,11 +17,13 @@ let package = Package(
     dependencies: [
         .package(url: "https://github.com/rule-codes/w3c", branch: "main"),
         .package(url: "https://github.com/rule-codes/xml", branch: "main"),
+        .package(url: "https://github.com/rule-codes/product", branch: "main", traits: ["Macro"]),
     ],
     targets: [
         .target(
             name: "W3C SOAP",
             dependencies: [
+                .product(name: "Product Macro", package: "product"),
                 .product(name: "W3C", package: "w3c"),
                 .product(name: "XML", package: "xml"),
             ]

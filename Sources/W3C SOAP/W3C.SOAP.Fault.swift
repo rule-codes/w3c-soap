@@ -1,10 +1,13 @@
+import Product_Macro
+
 extension W3C.SOAP {
 
+    @Memberwise
     public struct Fault<Detail> {
 
         public var code: String
 
-        public var subcodes: [String]
+        public var subcodes: [String] = []
 
         public var reason: String
 
@@ -13,22 +16,6 @@ extension W3C.SOAP {
         public var node: String?
 
         public var detail: Detail?
-
-        public init(
-            code: String,
-            subcodes: [String] = [],
-            reason: String,
-            actor: String? = nil,
-            node: String? = nil,
-            detail: Detail? = nil
-        ) {
-            self.code = code
-            self.subcodes = subcodes
-            self.reason = reason
-            self.actor = actor
-            self.node = node
-            self.detail = detail
-        }
     }
 }
 

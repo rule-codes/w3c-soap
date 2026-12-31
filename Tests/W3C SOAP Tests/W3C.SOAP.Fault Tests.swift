@@ -56,4 +56,10 @@ struct `W3C.SOAP.Fault Tests` {
         for edition in W3C.SOAP.Edition.allCases { #expect(W3C.SOAP.Edition(namespace: edition.namespace.value) == edition) }
         #expect(W3C.SOAP.Edition(namespace: "urn:x") == nil)
     }
+
+    @Test(arguments: W3C.SOAP.Edition.allCases)
+    func `a header and a body are elements of the envelope's prefix`(_ edition: W3C.SOAP.Edition) {
+        #expect(edition.header == XML.Tag("Header", prefix: "soap"))
+        #expect(edition.body == XML.Tag("Body", prefix: "soap"))
+    }
 }

@@ -51,8 +51,10 @@ Module `XML` here has the same name as the one of apple/swift-mmio, and no alias
 
 ## Left out
 
-The edition: Simple Object Access Protocol (SOAP) 1.1, W3C Note of 8 May 2000, and SOAP Version 1.2 Part 1: Messaging Framework, second edition, W3C Recommendation of 27 April 2007. An envelope states its own edition by its namespace, so one type reads both, with the edition as a value.
+- The encoding of SOAP 1.1 section 5 and of SOAP 1.2 Part 2: the package reads and writes the envelope and the fault, and no encoding of values
+- `mustUnderstand`, `actor` and `role` on a header block: the package does not process header blocks
+- Of a fault with its reason in several languages, all reasons but the first: a fault holds one reason, the first that is read
 
-- The encoding of SOAP 1.1 section 5 and of SOAP 1.2 Part 2.
-- `mustUnderstand`, `actor` and `role` on a header block.
-- Of a fault with its reason in several languages, the first is read.
+## Notice
+
+The notices of third-party material are in [NOTICE.md](NOTICE.md).
